@@ -440,7 +440,7 @@ body.noscroll .wafab{display:none}
     </div>
     <div class="evt-act">
       <a class="g" href="https://www.google.com/maps/search/?api=1&query=R.+da+Liberdade+66B%2C+Almada" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Como chegar</a>
-      <a class="o" id="evtCal" href="#" download="mercadito-natal-bolos-da-ju.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Guardar na agenda</a>
+      <a class="o" id="evtCal" href="mercadito.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Guardar na agenda</a>
     </div>
   </section>
   <div class="instbar" id="instbar"><img src="icon-192.png" alt=""><div><b>Instale a app Bolos da Ju</b>Fica no ecrã principal para encomendar com um toque.</div><button class="go" id="instGo">Instalar</button><button class="x" id="instX" aria-label="Fechar">×</button></div>
@@ -1001,10 +1001,7 @@ setTimeout(()=>{const t=$("#waTip");t.classList.add("show");setTimeout(()=>t.cla
 /* evento: esconder depois de 13/12 e ficheiro de agenda */
 (function(){const ev=$("#evento");if(!ev)return;
   if(new Date()>new Date("2026-12-13T23:59:59")){ev.remove();return}
-  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Bolos da Ju//PT","BEGIN:VEVENT","UID:mercadito-2026@bolosdaju.pt","DTSTAMP:20261203T000000Z",
-    "DTSTART;VALUE=DATE:20261212","DTEND;VALUE=DATE:20261214","SUMMARY:Bolos da Ju no Mercadito de Natal (KW Focus)",
-    "LOCATION:R. da Liberdade 66B\\, Almada","DESCRIPTION:Venha conhecer a Bolos da Ju! bolosdaju.pt","END:VEVENT","END:VCALENDAR"].join("\r\n");
-  $("#evtCal").href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);})();
+})();
 </script>
 </body>
 </html>

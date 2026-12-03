@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bolos da Ju//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:mercadito-2026@bolosdaju.pt
+DTSTAMP:20261203T180000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261214
+SUMMARY:Bolos da Ju no Mercadito de Natal (KW Focus)
+LOCATION:R. da Liberdade 66B\, Almada
+DESCRIPTION:Bolos da Ju no Mercadito de Natal da KW Focus. https://bolosdaju.pt
+URL:https://bolosdaju.pt
+END:VEVENT
+END:VCALENDAR
