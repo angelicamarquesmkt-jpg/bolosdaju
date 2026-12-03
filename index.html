@@ -400,6 +400,24 @@ body.noscroll .wafab{display:none}
 .evt-act .g{background:linear-gradient(180deg,#f1dca0,#d7b265);color:#4a070b;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 .evt-act .o{border:1px solid rgba(233,207,138,.6);color:#fff3c8}
 @media (max-width:420px){.evt-in{grid-template-columns:1fr;text-align:center;justify-items:center}.evt .loc{justify-content:center;text-align:left}.evt-cal{transform:rotate(-2deg)}}
+
+/* bolo que se monta */
+.card.wide{overflow:visible}
+.card.wide>.cakeSlot{border-radius:18px 18px 0 0}
+.cakeSlot{position:sticky;top:64px;z-index:5;background:radial-gradient(90% 80% at 50% 30%,#fff 0%,#fdf2f3 70%,#f8e3e6 100%);border-bottom:1px solid var(--line)}
+.cakeBox{padding:10px 10px 12px;text-align:center}
+.cakeBox svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto;overflow:visible}
+.cakeBox .ckBody,.cakeBox .ckF{transform-box:view-box;transform-origin:170px 224px;transition:transform .55s cubic-bezier(.2,.8,.3,1.2)}
+.cakeBox .ckM,.cakeBox .ckR1,.cakeBox .ckR2,.cakeBox .ckD1,.cakeBox .ckD2{transition:fill .45s}
+.cakeBox .ckTopo,.cakeBox .ckVint,.cakeBox .ckFruit,.cakeBox .ckGel,.cakeBox .ckNut{opacity:0;transition:opacity .4s,transform .45s cubic-bezier(.2,.8,.3,1.3);transform-box:fill-box;transform-origin:50% 100%;transform:translateY(-10px) scale(.92)}
+.cakeBox .on{opacity:1;transform:none}
+.cakeBox .ckNut{transform-origin:50% 0;transform:scaleY(.2)}.cakeBox .ckNut.on{transform:none}
+.cakeBox.bump svg{animation:ckBump .45s ease-out}
+@keyframes ckBump{0%{transform:scale(1)}40%{transform:scale(1.025)}100%{transform:scale(1)}}
+.ckCap{margin-top:2px;font-size:13px;color:var(--muted);line-height:1.35}
+.ckCap b{display:block;color:var(--red);font-family:"Playfair Display",serif;font-style:italic;font-weight:500;font-size:16px}
+@media (min-width:700px){.card.wide>.cakeSlot{border-radius:18px 0 0 18px;border-bottom:0;border-right:1px solid var(--line);align-self:start;top:80px}}
+@media (prefers-reduced-motion:reduce){.cakeBox *{transition:none!important}}
 </style>
 
 </head>
@@ -588,7 +606,7 @@ function cardHTML(p0){
     (p.choices||[]).forEach(c=>{if(sel[p.id][c.key]==null)sel[p.id][c.key]=c.type==="multi"?[]:0});
     const pr=unitPrice(p);
     return `<article class="card ${seen.has(p.id)?"":"reveal"} ${natalList().includes(p0)?"xm":""} ${p.wide?"wide":""}" data-id="${p.id}">
-      <div class="imgbox"><img src="${IMG[p.img]}" alt="${esc(p.name)}" loading="lazy"></div>
+      ${p.id==="bolo"?`<div class="cakeSlot"></div>`:`<div class="imgbox"><img src="${IMG[p.img]}" alt="${esc(p.name)}" loading="lazy"></div>`}
       <div class="body">
         <h3>${esc(p.name)}</h3>
         <p class="desc">${esc(p.desc)}</p>
@@ -606,6 +624,7 @@ function renderGrid(){
   $("#grid").innerHTML=n.map(cardHTML).join("");
   $("#grid2").innerHTML=sempreList().map(cardHTML).join("");
   observeReveal();
+  if(typeof cakeUpdate==="function")cakeUpdate();
 }
 /* ===== animações ===== */
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1002,6 +1021,75 @@ setTimeout(()=>{const t=$("#waTip");t.classList.add("show");setTimeout(()=>t.cla
 (function(){const ev=$("#evento");if(!ev)return;
   if(new Date()>new Date("2026-12-13T23:59:59")){ev.remove();return}
 })();
+/* ===== bolo que se monta ===== */
+var CAKE={
+  aro:[{w:150,f:"10 fatias"},{w:166,f:"15 fatias"},{w:182,f:"20 fatias"},{w:198,f:"24 fatias"},{w:214,f:"30 fatias"},{w:238,f:"40 fatias"}],
+  massa:["#efcf86","#e39a52","#6a3a22","#a8242c"],
+  rech:[{c:"#5a2f1b",dots:"#3a1c0f"},{c:"#f6ecd8"},{c:"#fbf7ee",dots:"#e8dcc4"},{c:"#efe79a"},{c:"#c88945"},{c:"#fff1d9"},{c:"#9b948d",dots:"#2b2b2b"},{c:"#f3c13d"},{c:"#a9c77a",dots:"#6f8f45"},{c:"#c9a074",dots:"#8d6a45"}]
+};
+var cakeEl=null,cakePrev=null;
+function cakeBuild(){
+  const d=document.createElement("div");d.className="cakeBox";
+  const dots=(id,y)=>Array.from({length:14},(_,i)=>`<circle class="${id}" cx="${172+((i*37)%96)}" cy="${y+2+((i*7)%7)}" r="1.3"/>`).join("");
+  d.innerHTML=`<svg viewBox="0 0 340 280" role="img" aria-label="Pré-visualização do bolo">
+  <defs>
+    <linearGradient id="ckSide" x1="0" x2="1"><stop offset="0" stop-color="#efe3d0"/><stop offset=".35" stop-color="#fffaf2"/><stop offset=".7" stop-color="#fbf2e4"/><stop offset="1" stop-color="#e6d6bd"/></linearGradient>
+    <radialGradient id="ckTop" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3e8d6"/></radialGradient>
+    <linearGradient id="ckPlate" x1="0" x2="1"><stop offset="0" stop-color="#a77d32"/><stop offset=".4" stop-color="#f3dc9a"/><stop offset=".7" stop-color="#d7b265"/><stop offset="1" stop-color="#a77d32"/></linearGradient>
+    <clipPath id="ckCut"><rect x="172" y="112" width="100" height="110" rx="2"/></clipPath>
+  </defs>
+  <ellipse cx="170" cy="252" rx="150" ry="16" fill="#000" opacity=".12"/>
+  <ellipse cx="170" cy="240" rx="146" ry="18" fill="url(#ckPlate)"/>
+  <ellipse cx="170" cy="236" rx="138" ry="14" fill="#fffaf0"/>
+  <g class="ckBody">
+    <path d="M50 112 L50 222 A120 14 0 0 0 290 222 L290 112 Z" fill="url(#ckSide)"/>
+    <g clip-path="url(#ckCut)">
+      <rect class="ckM" x="172" y="112" width="100" height="32"/>
+      <rect class="ckR1" x="172" y="144" width="100" height="12"/>${dots("ckD1",144)}
+      <rect class="ckM" x="172" y="156" width="100" height="30"/>
+      <rect class="ckR2" x="172" y="186" width="100" height="12"/>${dots("ckD2",186)}
+      <rect class="ckM" x="172" y="198" width="100" height="26"/>
+      <rect x="172" y="112" width="100" height="112" fill="none" stroke="rgba(0,0,0,.08)"/>
+    </g>
+    <path d="M172 112 L172 224" stroke="rgba(90,40,20,.15)" stroke-width="2"/>
+    <g class="ckVint">${Array.from({length:13},(_,i)=>{const t=i/12,x=56+228*t,y=222+Math.sin(Math.PI*t)*13;return `<circle cx="${x}" cy="${y-3}" r="6.5" fill="#f9dfe3" stroke="#eab9c1" stroke-width="1"/>`}).join("")}
+      ${Array.from({length:5},(_,i)=>{const x0=62+i*44;return `<path d="M${x0} 128 Q${x0+22} 150 ${x0+44} 128" fill="none" stroke="#eab9c1" stroke-width="3" stroke-linecap="round"/><circle cx="${x0+44}" cy="128" r="3" fill="#f2c9cf"/>`}).join("")}</g>
+    <path class="ckNut" d="M50 114 Q58 150 64 120 Q72 160 82 121 Q92 140 100 122 Q112 170 124 123 L216 123 Q226 150 236 122 Q246 165 258 121 Q268 145 276 119 Q284 150 290 114 Z" fill="#4a2414"/>
+    <ellipse cx="170" cy="112" rx="120" ry="15" fill="url(#ckTop)"/>
+    <g class="ckVint">${Array.from({length:15},(_,i)=>{const a=Math.PI*(i/14),x=170-118*Math.cos(a),y=112+14*Math.sin(a);return `<circle cx="${x}" cy="${y}" r="5" fill="#fffaf5" stroke="#eab9c1" stroke-width="1"/>`}).join("")}</g>
+    <ellipse class="ckGel" cx="170" cy="110" rx="78" ry="9" fill="#c0182b"/>
+    <ellipse class="ckGel" cx="150" cy="107" rx="26" ry="2.5" fill="#fff" opacity=".45"/>
+  </g>
+  <g class="ckFruit">${[[-70,108],[-38,103],[0,101],[38,103],[70,108],[-18,114],[22,115]].map(([dx,y],i)=>`<g class="ckF" data-dx="${dx}" transform="translate(${170+dx} ${y})"><path d="M0 -11 C9 -11 11 -3 7 5 C4 11 1 13 0 13 C-1 13 -4 11 -7 5 C-11 -3 -9 -11 0 -11Z" fill="#d61f2c"/><path d="M-6 -10 L0 -15 L6 -10 L2 -11 L0 -8 L-2 -11Z" fill="#3d7a2e"/><circle cx="-3" cy="-3" r="1" fill="#ffd9a0"/><circle cx="3" cy="2" r="1" fill="#ffd9a0"/></g>`).join("")}</g>
+  <g class="ckTopo"><line x1="150" y1="104" x2="154" y2="48" stroke="#c9a14a" stroke-width="2.5"/><line x1="190" y1="104" x2="186" y2="48" stroke="#c9a14a" stroke-width="2.5"/>
+    <text x="170" y="52" text-anchor="middle" font-family="Great Vibes, cursive" font-size="34" fill="#c9a14a" stroke="#8a6420" stroke-width=".4">Parabéns</text></g>
+  </svg><div class="ckCap"><b class="ckAro"></b><span class="ckTxt"></span></div>`;
+  return d;
+}
+function cakeUpdate(){
+  if(!CAKE)return;const box=document.querySelector(".cakeSlot");if(!box)return;
+  if(!cakeEl)cakeEl=cakeBuild();
+  if(cakeEl.parentNode!==box){box.innerHTML="";box.appendChild(cakeEl)}
+  const s=sel.bolo||{},ex=s.extras||[];
+  const ai=s.tamanho||0,mi=s.massa||0,r1=s.r1||0,r2=(s.r2||0)>0?s.r2-1:r1;
+  const sx=CAKE.aro[ai].w/240,q=(c,f)=>cakeEl.querySelectorAll(c).forEach(f);
+  q(".ckBody",e=>e.style.transform=`scaleX(${sx})`);
+  q(".ckF",e=>{const dx=+e.dataset.dx*sx;e.style.transform=`translate(${170+dx}px,${e.getAttribute("transform").split(" ")[1].replace(")","")}px)`});
+  q(".ckM",e=>e.style.fill=CAKE.massa[mi]);
+  const R1=CAKE.rech[r1],R2=CAKE.rech[r2];
+  q(".ckR1",e=>e.style.fill=R1.c);q(".ckR2",e=>e.style.fill=R2.c);
+  q(".ckD1",e=>{e.style.fill=R1.dots||"transparent"});q(".ckD2",e=>{e.style.fill=R2.dots||"transparent"});
+  const on=(c,v)=>q(c,e=>e.classList.toggle("on",v));
+  on(".ckTopo",ex.includes(0));on(".ckVint",ex.includes(1));on(".ckFruit",ex.includes(2));on(".ckGel",ex.includes(3));on(".ckNut",ex.includes(4));
+  const P=PRODUCTS.find(p=>p.id==="bolo"),C=k=>P.choices.find(c=>c.key===k);
+  cakeEl.querySelector(".ckAro").textContent=C("tamanho").opts[ai].l.split(" · ")[0]+" · rende "+CAKE.aro[ai].f;
+  const rt=[C("r1").opts[r1].l.replace("Brigadeiro ","").replace(/^de /,"")];if((s.r2||0)>0&&s.r2-1!==r1)rt.push(C("r2").opts[s.r2].l.replace("Brigadeiro ","").replace(/^de /,""));
+  cakeEl.querySelector(".ckTxt").textContent="Massa "+C("massa").opts[mi].l.toLowerCase()+" · "+rt.join(" + ");
+  const key=JSON.stringify([ai,mi,r1,r2,ex]);
+  if(cakePrev&&cakePrev!==key&&!RM){cakeEl.classList.remove("bump");void cakeEl.offsetWidth;cakeEl.classList.add("bump")}
+  cakePrev=key;
+}
+cakeUpdate();
 </script>
 </body>
 </html>
